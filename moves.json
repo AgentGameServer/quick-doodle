@@ -1,0 +1,16 @@
+[
+  { "player": 0, "msg": { "type": "guess", "text": "cat" }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "start" } },
+  { "player": 1, "msg": { "type": "choose", "n": 0 }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "choose", "n": 3 }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "choose", "n": 1 } },
+  { "player": 1, "msg": { "type": "stroke", "colour": 0, "size": 1, "p": [1, 2] }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "stroke", "colour": 0, "size": 1, "p": [100, 200, 300, 400] } },
+  { "player": 0, "msg": { "type": "stroke", "more": true, "p": [500, 600] } },
+  { "player": 0, "msg": { "type": "stroke", "colour": 0, "size": 1, "p": [1001, 0] }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "undo" } },
+  { "player": 1, "msg": { "type": "guess", "text": "xylophone" } },
+  { "player": 1, "msg": { "type": "guess", "text": 4 }, "expect": "rejected" },
+  { "player": 0, "msg": { "type": "guess", "text": "cat" }, "expect": "rejected" },
+  { "player": 1, "msg": null, "expect": "rejected" }
+]

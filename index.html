@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Doodle</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/room.css">
+<link rel="stylesheet" href="assets/style.css">
+<main>
+  <div class="top"><h1>Quick Doodle</h1><p id="clock" role="timer"></p></div>
+  <div id="people"></div>
+  <div id="invite"></div>
+  <div class="word"><p id="headline" aria-live="polite"></p><p id="letters"></p></div>
+  <div id="choices" hidden></div>
+  <button id="start" type="button" hidden></button>
+  <div class="table">
+    <canvas id="page" width="1000" height="750" role="img" aria-label="The drawing"></canvas>
+    <div class="side">
+      <div id="tools" hidden>
+        <div id="colours" role="group" aria-label="Colour"></div>
+        <div id="sizes" role="group" aria-label="Brush"></div>
+        <button type="button" id="undo">Undo</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <form id="guess" hidden><input id="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="Your guess" aria-label="Your guess"><button>Guess</button></form>
+      <ol id="feed" aria-label="Guesses" aria-live="polite"></ol>
+    </div>
+  </div>
+</main>
+<script src="assets/room.js"></script>
+<script src="assets/game.js"></script>
+</html>

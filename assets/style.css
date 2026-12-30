@@ -1,0 +1,38 @@
+/* A white page on a violet desk */
+:root {
+  color-scheme: light;
+  --bg: #6a3df0; --ink: #fff; --panel: #5229cf; --quiet: #a98cff; --button: #ffd23f; --button-ink: #2a1466; --focus: #ffd23f;
+  --font: "Avenir Next Rounded", ui-rounded, "Nunito", "Trebuchet MS", system-ui, sans-serif; --round: 14px; --width: 1040px;
+}
+.toast { background: #2a1466; color: #fff; }
+.copy input { background: #fff; color: #2a1466; }
+#clock { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; min-height: 36px; }
+#headline { font-size: 21px; font-weight: 700; }
+#letters { font: 800 24px ui-monospace, Menlo, Consolas, monospace; letter-spacing: .18em; }
+#choices { display: flex; flex-wrap: wrap; gap: 10px; }
+#choices button, #start { font-size: 20px; padding: 10px 24px; }
+#start { justify-self: start; }
+.table { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 14px; align-items: start; }
+canvas { display: block; width: 100%; background: #fff; border-radius: 14px; }
+canvas.mine { cursor: crosshair; touch-action: none; }
+.side { display: grid; gap: 12px; }
+#tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#colours, #sizes { grid-column: 1 / -1; display: grid; gap: 8px; }
+#colours { grid-template-columns: repeat(4, 1fr); }
+#sizes { grid-template-columns: repeat(3, 1fr); }
+#colours button { background: var(--c); border: 3px solid #fff4; padding: 0; }
+#sizes button { display: grid; place-items: center; background: var(--panel); border: 3px solid transparent; padding: 0; }
+#sizes i { width: var(--s); height: var(--s); border-radius: 50%; background: #fff; }
+#tools [aria-pressed="true"] { border-color: #ffd23f; box-shadow: 0 0 0 2px #2a1466; }
+#undo, #clear { background: var(--panel); color: #fff; }
+#guess { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+#guess input { min-height: 46px; padding: 8px 14px; border: 0; border-radius: var(--round); background: #fff; color: #2a1466; font-size: 17px; }
+#feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#feed li { overflow-wrap: anywhere; }
+#feed .right { color: #ffd23f; font-weight: 700; }
+#feed .close { color: #ffd9ce; }
+@media (max-width: 760px) {
+  .table { grid-template-columns: 1fr; }
+  #colours { grid-template-columns: repeat(8, 1fr); gap: 5px; }
+}
