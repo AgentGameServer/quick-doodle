@@ -1,4 +1,5 @@
-// Quick Doodle. One player draws a secret word, and the rest race to guess it. Everyone draws twice.
+// Quick Doodle. One player draws a secret word, and the rest try to guess it. Everyone draws twice.
+// Nobody wins. It counts the words each player guessed, and how many of their drawings someone guessed.
 
 const WORDS = `anchor ant apple backpack balloon banana bandage bat beach beard bee bell bicycle bird birthday boat bone book bottle bow brain bread bridge broom bucket bus butterfly cactus cake camel camera candle car carrot castle cat caterpillar chair cheese cherry chicken chimney circus clock cloud clown coffee comb compass cookie cow crab crown cup dentist diamond dice dinosaur dog dolphin door dragon drum duck ear egg elephant envelope eye feather fence fire fish flag flower fork fountain fox frog ghost giraffe glasses glove goat grapes guitar hammer hammock hat heart hedgehog helicopter horse hospital house igloo island jellyfish kangaroo key kite knight ladder lamp leaf lemon lighthouse lightning lion lizard lobster magnet map mermaid mirror monkey moon mountain mouse mushroom nose octopus owl paintbrush panda parachute parrot peacock pear pencil penguin piano picnic pig pillow pineapple pirate pizza popcorn puzzle rabbit rainbow robot rocket rope sandwich saw scarecrow scissors shark sheep shell shoe skateboard skeleton snail snake snowman sock spider spoon squirrel star strawberry submarine suitcase sun swan sword telescope tent tiger toaster toothbrush tornado tractor train treasure tree trumpet turtle umbrella unicorn vampire volcano waterfall whale windmill witch zebra`.split(" ");
 const ROUNDS = 2, CHOOSE_MS = 15_000, DRAW_MS = 80_000, REVEAL_MS = 6_000;
@@ -25,6 +26,7 @@ function next(state, ctx) {
   wipe(state);
   state.word = null;
   state.guessed = [];
+  state.solved = false;
   state.feed = [];
   state.drawer = state.queue.shift() ?? null;
   if (!state.drawer) {
@@ -67,7 +69,7 @@ export default {
   tickRate: 0,
 
   setup() {
-    return { phase: "lobby", people: {}, queue: [], drawer: null, choices: [], word: null, used: [], strokes: [], points: 0, guessed: [], feed: [], ends: 0, now: 0 };
+    return { phase: "lobby", people: {}, queue: [], drawer: null, choices: [], word: null, used: [], strokes: [], points: 0, guessed: [], solved: false, feed: [], ends: 0, now: 0 };
   },
 
   onJoin(state, player, ctx) {
@@ -76,7 +78,7 @@ export default {
     const used = Object.values(state.people).map((p) => p.colour);
     let colour = 0;
     while (used.includes(colour)) colour++;
-    state.people[player.id] = { name: player.name, colour, score: 0 };
+    state.people[player.id] = { name: player.name, colour, right: 0, drawn: 0 };
     if (["choosing", "drawing", "reveal"].includes(state.phase)) state.queue.push(player.id);
   },
 
@@ -111,7 +113,7 @@ export default {
       if (state.phase !== "lobby" && state.phase !== "over") ctx.reject("The game is already running");
       const ids = Object.keys(state.people);
       if (ids.length < 2) ctx.reject("You need at least two players");
-      for (const p of Object.values(state.people)) p.score = 0;
+      for (const p of Object.values(state.people)) p.right = p.drawn = 0;
       state.queue = Array.from({ length: ROUNDS }, () => ids).flat();
       return next(state, ctx);
     }
@@ -158,8 +160,9 @@ export default {
       return;
     }
     state.guessed.push(player.id);
-    person.score += 50 + Math.round((100 * Math.max(0, state.ends - ctx.now)) / DRAW_MS);
-    state.people[state.drawer].score += 40;
+    person.right += 1;
+    if (!state.solved) state.people[state.drawer].drawn += 1; // Once for each drawing, however many people guess it
+    state.solved = true;
     state.feed = [...state.feed, { id: player.id, text: null }].slice(-12);
     if (guessers(state).every((id) => state.guessed.includes(id))) reveal(state, ctx);
   },

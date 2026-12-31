@@ -102,12 +102,19 @@ function render(m) {
   redraw();
 
   const name = (id) => Room.nameOf(id), artist = view.drawer && name(view.drawer);
-  const ranking = Object.entries(view.people).sort((a, b) => b[1].score - a[1].score);
   el("headline").textContent = view.phase === "lobby" ? (players.length < 2 ? "Waiting for another player" : "Everyone here? Start when you’re ready.")
-    : view.phase === "over" ? `${ranking[0] ? name(ranking[0][0]) + (ranking[0][0] === me ? " win" : " wins") : "Finished"}! ` + ranking.map(([id, p]) => `${name(id)} ${p.score}`).join(", ")
+    : view.phase === "over" ? "That’s everyone’s drawings!"
     : view.phase === "choosing" ? (drawing ? "Pick a word to draw" : `${artist} is picking a word`)
     : view.phase === "reveal" ? "The word was" : drawing ? "Draw this:" : view.word ? "You got it!" : `${artist} is drawing`;
   el("letters").textContent = view.phase === "over" || !view.letters ? "" : view.word ? view.word : "_".repeat(view.letters);
+
+  el("tallies").hidden = view.phase !== "over";
+  if (view.phase === "over") el("tallies").tBodies[0].replaceChildren(...Object.entries(view.people).map(([id, p]) => {
+    const row = make("tr", ""), who = make("th", "", name(id));
+    who.scope = "row";
+    row.append(who, make("td", "", String(p.right)), make("td", "", String(p.drawn)));
+    return row;
+  }));
 
   const choices = drawing && view.phase === "choosing" ? view.choices : [];
   if (shown !== choices.join()) {

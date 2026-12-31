@@ -1,6 +1,6 @@
 # Quick Doodle
 
-Draw a secret word while everyone else races to guess it. For 2 to 10 players, in any browser.
+Draw a secret word for everyone else to guess. For 2 to 10 players, in any browser.
 
 ![Quick Doodle](assets/cover.jpg)
 
@@ -21,6 +21,7 @@ Tell your coding agent:
 | `assets/room.js`, `assets/room.css` | Inviting people, the player list and messages, the same in all our demos |
 | `assets/cover.jpg` | The picture on the page people see before they play |
 | `moves.json` | Sample moves for the check before publishing |
+| `test.js` | Tests of the rules. Run `node test.js` |
 
 There is nothing to install or build. The [guide](https://agentgameserver.com/guide.md) explains how the files work together.
 

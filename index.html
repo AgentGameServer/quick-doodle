@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quick Doodle</title>
-<meta name="description" content="Draw a secret word while everyone else races to guess it.">
+<meta name="description" content="Draw a secret word for everyone else to guess.">
 <meta property="og:image" content="assets/cover.jpg">
 <link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/room.css">
@@ -13,6 +13,10 @@
   <div id="people"></div>
   <div id="invite"></div>
   <div class="word"><p id="headline" aria-live="polite"></p><p id="letters"></p></div>
+  <table id="tallies" hidden>
+    <thead><tr><th scope="col">Player</th><th scope="col">Words guessed</th><th scope="col">Drawings someone guessed</th></tr></thead>
+    <tbody></tbody>
+  </table>
   <div id="choices" hidden></div>
   <button id="start" type="button" hidden></button>
   <div class="table">
